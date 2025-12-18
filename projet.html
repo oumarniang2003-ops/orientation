@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orientation Post-Bac | Votre Boussole d'Avenir</title>
+    <!-- Chargement de Tailwind CSS pour le style et la réactivité -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuration de la police Inter (souvent utilisée pour les interfaces modernes) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Gris très clair */
+        }
+        /* Style personnalisé pour les cartes d'orientation */
+        .orientation-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .orientation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        /* Style pour les listes détaillées de domaines */
+        .details-list {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease-in-out, opacity 0.5s ease-in-out;
+            opacity: 0;
+            padding-top: 0;
+        }
+        .details-list.open {
+            max-height: 1000px; /* Assez grand pour contenir le contenu détaillé */
+            opacity: 1;
+            padding-top: 1rem;
+        }
+        /* Style pour les cartes de filières spécifiques */
+        .filiere-detail {
+            background-color: #ffffff;
+            border-left: 3px solid var(--main-color);
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .filiere-detail h6 {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        /* Style pour les cartes des universités */
+        .univ-card {
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+        }
+        .univ-card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- En-tête (Header) -->
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-extrabold text-blue-600 tracking-tight">
+                <span class="text-indigo-600">Bac</span><span class="text-blue-600">Futur</span>
+            </h1>
+            <nav>
+                <a href="#accueil" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Accueil</a>
+                <a href="#domaines" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Domaines</a>
+                <a href="#universites" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Universités SNG</a>
+                <a href="#quiz" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Quiz</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main class="flex-grow">
+        <!-- Section 1 : Héro (Accueil) -->
+        <section id="accueil" class="bg-indigo-50 py-20 sm:py-32 text-center">
+            <div class="max-w-4xl mx-auto px-4">
+                <h2 class="text-4xl sm:text-6xl font-black text-gray-900 mb-6 leading-tight">
+                    Trouvez Votre Chemin Après le Bac
+                </h2>
+                <p class="text-xl text-gray-600 mb-10">
+                    Découvrez les filières, explorez vos passions et prenez la meilleure décision pour votre avenir professionnel et académique.
+                </p>
+                <a href="#quiz" class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                    Commencer le Quiz d'Orientation
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 2 : Domaines d'Étude (Général) -->
+        <section id="domaines" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-3xl font-extrabold text-gray-900 text-center mb-12">
+                    Explorez les Grands Domaines
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                    <!-- Carte Scientifique -->
+                    <div class="orientation-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-red-500" data-color="#f87171">
+                        <div class="text-4xl mb-4 text-red-500">🔬</div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-3">Sciences & Ingénierie</h4>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Mathématiques, Physique, Informatique, Chimie, Santé. Idéal pour les esprits logiques, curieux et analytiques.
+                        </p>
+                        
+                        <!-- Bouton de bascule (Voir les filières) -->
+                        <button data-target="details-sciences" class="toggle-details mt-2 block w-full text-center text-red-500 font-semibold hover:text-red-700 transition duration-150 py-2 border border-red-500 rounded-md hover:bg-red-50">
+                            Voir les filières &rarr;
+                        </button>
+                        
+                        <!-- Détails cachés -->
+                        <div id="details-sciences" class="details-list mt-4 pt-4 border-t border-gray-200">
+                            <h5 class="text-base font-bold text-gray-800 mb-2">Filières Post-Bac :</h5>
+                            
+                            <!-- Détail 1 -->
+                            <div class="filiere-detail" style="--main-color: #f87171;">
+                                <h6>Classes Préparatoires (CPGE)</h6>
+                                <p class="text-xs text-gray-600">Formation très exigeante (2 ans) préparant aux concours des Grandes Écoles (Ingénieurs, Vétérinaires, Normales Sup). Nécessite une grande capacité de travail et de la rigueur. **Idéal pour les bacheliers excellents et motivés.**</p>
+                            </div>
+                            <!-- Détail 2 -->
+                            <div class="filiere-detail" style="--main-color: #f87171;">
+                                <h6>Licences Scientifiques (L1, L2, L3)</h6>
+                                <p class="text-xs text-gray-600">Parcours universitaire (3 ans) en Mathématiques, Physique, Chimie, Informatique ou Sciences de la Terre. Offre une bonne base théorique et mène vers un Master ou un concours. **Idéal pour ceux qui préfèrent la théorie et l'autonomie.**</p>
+                            </div>
+                            <!-- Détail 3 -->
+                            <div class="filiere-detail" style="--main-color: #f87171;">
+                                <h6>PASS / L.AS (Santé)</h6>
+                                <p class="text-xs text-gray-600">Voies d'accès aux études de Santé (Médecine, Maïeutique, Odontologie, Pharmacie, Kinésithérapie). Parcours sélectif nécessitant un excellent niveau en sciences et en mémorisation. **Idéal pour les futurs professionnels de la santé.**</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carte Littéraire/Arts -->
+                    <div class="orientation-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-green-500" data-color="#34d399">
+                        <div class="text-4xl mb-4 text-green-500">📚</div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-3">Lettres & Arts</h4>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Langues, Littérature, Histoire, Communication, Beaux-Arts. Pour les créatifs, les passionnés de culture et d'écriture.
+                        </p>
+                        
+                        <!-- Bouton de bascule (Voir les filières) -->
+                        <button data-target="details-lettres" class="toggle-details mt-2 block w-full text-center text-green-500 font-semibold hover:text-green-700 transition duration-150 py-2 border border-green-500 rounded-md hover:bg-green-50">
+                            Voir les filières &rarr;
+                        </button>
+                        
+                        <!-- Détails cachés -->
+                        <div id="details-lettres" class="details-list mt-4 pt-4 border-t border-gray-200">
+                            <h5 class="text-base font-bold text-gray-800 mb-2">Filières Post-Bac :</h5>
+
+                            <!-- Détail 1 -->
+                            <div class="filiere-detail" style="--main-color: #34d399;">
+                                <h6>Licences de Lettres et Langues</h6>
+                                <p class="text-xs text-gray-600">Formations (3 ans) en Lettres Modernes, LLCE (Langues, Littératures et Civilisations Étrangères), ou LEA (Langues Étrangères Appliquées). Développe des compétences rédactionnelles et d'analyse. **Idéal pour les futurs enseignants, traducteurs ou journalistes.**</p>
+                            </div>
+                            <!-- Détail 2 -->
+                            <div class="filiere-detail" style="--main-color: #34d399;">
+                                <h6>Licence Histoire / Histoire de l'Art</h6>
+                                <p class="text-xs text-gray-600">Étude des civilisations, des événements passés et des œuvres artistiques. Formation rigoureuse en méthodologie de recherche. **Idéal pour ceux qui visent les métiers du patrimoine, de la documentation ou de la recherche.**</p>
+                            </div>
+                            <!-- Détail 3 -->
+                            <div class="filiere-detail" style="--main-color: #34d399;">
+                                <h6>Écoles d'Art et Design</h6>
+                                <p class="text-xs text-gray-600">Formations sélectives (souvent sur concours) en Beaux-Arts, Design Graphique, Mode ou Architecture. Axées sur la pratique artistique et la créativité. **Idéal pour les bacheliers avec un portfolio artistique.**</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carte Économie/Gestion -->
+                    <div class="orientation-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-blue-500" data-color="#3b82f6">
+                        <div class="text-4xl mb-4 text-blue-500">📈</div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-3">Économie & Gestion</h4>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Finance, Marketing, Commerce, Droit, Ressources Humaines. Parfait pour ceux qui aiment les chiffres, les structures et le management.
+                        </p>
+                        
+                        <!-- Bouton de bascule (Voir les filières) -->
+                        <button data-target="details-economie" class="toggle-details mt-2 block w-full text-center text-blue-500 font-semibold hover:text-blue-700 transition duration-150 py-2 border border-blue-500 rounded-md hover:bg-blue-50">
+                            Voir les filières &rarr;
+                        </button>
+                        
+                        <!-- Détails cachés -->
+                        <div id="details-economie" class="details-list mt-4 pt-4 border-t border-gray-200">
+                            <h5 class="text-base font-bold text-gray-800 mb-2">Filières Post-Bac :</h5>
+
+                            <!-- Détail 1 -->
+                            <div class="filiere-detail" style="--main-color: #3b82f6;">
+                                <h6>Licence Droit / Économie-Gestion</h6>
+                                <p class="text-xs text-gray-600">Formation universitaire (3 ans) qui permet d'acquérir les fondamentaux légaux, économiques et managériaux. Mène vers les Masters spécialisés ou les concours (Magistrature, Barreau). **Idéal pour les esprits rigoureux et argumentatifs.**</p>
+                            </div>
+                            <!-- Détail 2 -->
+                            <div class="filiere-detail" style="--main-color: #3b82f6;">
+                                <h6>Écoles de Commerce (Post-Bac)</h6>
+                                <p class="text-xs text-gray-600">Programmes (Bachelor ou Programme Grande École) offrant une forte professionnalisation, des stages et une ouverture internationale. Sélectives sur concours. **Idéal pour ceux qui visent rapidement un poste de management.**</p>
+                            </div>
+                            <!-- Détail 3 -->
+                            <div class="filiere-detail" style="--main-color: #3b82f6;">
+                                <h6>BUT (Management, Commercialisation)</h6>
+                                <p class="text-xs text-gray-600">Diplôme professionnalisant (3 ans) préparant aux fonctions de gestion, commerce ou comptabilité (BUT GEA, BUT Tech de Co). Offre un bon équilibre entre théorie et pratique. **Idéal pour une insertion professionnelle rapide.**</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carte Social/Santé -->
+                    <div class="orientation-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-yellow-500" data-color="#f59e0b">
+                        <div class="text-4xl mb-4 text-yellow-500">⚕️</div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-3">Social & Santé</h4>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Soins, Aide sociale, Psychologie, Éducation. Pour ceux qui veulent aider, prendre soin et interagir avec l'humain.
+                        </p>
+                        
+                        <!-- Bouton de bascule (Voir les filières) -->
+                        <button data-target="details-social" class="toggle-details mt-2 block w-full text-center text-yellow-500 font-semibold hover:text-yellow-700 transition duration-150 py-2 border border-yellow-500 rounded-md hover:bg-yellow-50">
+                            Voir les filières &rarr;
+                        </button>
+                        
+                        <!-- Détails cachés -->
+                        <div id="details-social" class="details-list mt-4 pt-4 border-t border-gray-200">
+                            <h5 class="text-base font-bold text-gray-800 mb-2">Filières Post-Bac :</h5>
+
+                            <!-- Détail 1 -->
+                            <div class="filiere-detail" style="--main-color: #f59e0b;">
+                                <h6>Instituts de Formation en Soins Infirmiers (IFSI)</h6>
+                                <p class="text-xs text-gray-600">Formation professionnalisante (3 ans) pour devenir infirmier(ère) diplômé(e) d'État. Forte composante pratique et stages. **Idéal pour ceux qui ont le sens de l'organisation et de l'empathie.**</p>
+                            </div>
+                            <!-- Détail 2 -->
+                            <div class="filiere-detail" style="--main-color: #f59e0b;">
+                                <h6>Licence de Psychologie / Sciences de l'Éducation</h6>
+                                <p class="text-xs text-gray-600">Étude du comportement humain, de l'apprentissage et du développement. Nécessite souvent l'obtention d'un Master pour exercer. **Idéal pour les observateurs et ceux qui aiment l'analyse comportementale.**</p>
+                            </div>
+                            <!-- Détail 3 -->
+                            <div class="filiere-detail" style="--main-color: #f59e0b;">
+                                <h6>Formations Sociales (Éducateur, Assistant Social)</h6>
+                                <p class="text-xs text-gray-600">Diplômes d'État (DE) préparant aux métiers de l'accompagnement social. Mêlent théorie et pratique intensive sur le terrain. **Idéal pour ceux qui ont de grandes qualités relationnelles et un engagement social.**</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- NOUVELLE SECTION : Universités Sénégalaises -->
+        <section id="universites" class="py-20 bg-indigo-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-3xl font-extrabold text-gray-900 text-center mb-12">
+                    Universités au Sénégal et Leurs Filières
+                </h3>
+                <p class="text-center text-gray-700 mb-8 max-w-4xl mx-auto">
+                    Découvrez les institutions publiques et privées majeures du Sénégal et les filières spécifiques qu'elles proposent.
+                </p>
+
+                <!-- Grille des Universités -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- UCAD (Publique) -->
+                    <div class="univ-card bg-white p-6 border-l-4 border-blue-600">
+                        <h4 class="text-xl font-bold text-blue-600 mb-2">UCAD (<span class="text-gray-800">Dakar</span>)</h4>
+                        <p class="text-sm text-gray-500 mb-3">Université Cheikh Anta Diop - Publique</p>
+                        <ul class="list-disc list-inside text-gray-700 text-sm space-y-1 pl-4">
+                            <li>**Santé :** Médecine, Pharmacie.</li>
+                            <li>**Ingénierie :** ESP (Génie Civil, Informatique, Électrique).</li>
+                            <li>**Sciences Sociales :** Droit, Économie, Gestion (FASEG).</li>
+                            <li>**Éducation :** FASTEF (Formation des Enseignants).</li>
+                            <li>**Humanités :** Lettres, Histoire, Géographie (FLSH).</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- UGB (Publique) -->
+                    <div class="univ-card bg-white p-6 border-l-4 border-green-600">
+                        <h4 class="text-xl font-bold text-green-600 mb-2">UGB (<span class="text-gray-800">Saint-Louis</span>)</h4>
+                        <p class="text-sm text-gray-500 mb-3">Université Gaston Berger - Publique</p>
+                        <ul class="list-disc list-inside text-gray-700 text-sm space-y-1 pl-4">
+                            <li>**Droit & Politique :** Droit Public et Privé.</li>
+                            <li>**Technologie :** Informatique, Télécommunications.</li>
+                            <li>**Économie :** Économie Appliquée.</li>
+                            <li>**Agriculture :** Agronomie.</li>
+                            <li>**Langues :** Langues Étrangères Appliquées (LEA).</li>
+                        </ul>
+                    </div>
+
+                    <!-- UIDT (Publique) -->
+                    <div class="univ-card bg-white p-6 border-l-4 border-red-600">
+                        <h4 class="text-xl font-bold text-red-600 mb-2">UIDT (<span class="text-gray-800">Thiès</span>)</h4>
+                        <p class="text-sm text-gray-500 mb-3">Université Iba Der Thiam - Publique</p>
+                        <ul class="list-disc list-inside text-gray-700 text-sm space-y-1 pl-4">
+                            <li>**Polytechnique :** EPT (Génie Mécanique, Industriel).</li>
+                            <li>**Technologie :** IUT.</li>
+                            <li>**Logistique :** Transport et Logistique.</li>
+                            <li>**Sciences Sociales :** Sociologie.</li>
+                            <li>**Sciences :** Géologie Appliquée.</li>
+                        </ul>
+                    </div>
+
+                    <!-- UADB (Publique) -->
+                    <div class="univ-card bg-white p-6 border-l-4 border-purple-600">
+                        <h4 class="text-xl font-bold text-purple-600 mb-2">UADB (<span class="text-gray-800">Bambey</span>)</h4>
+                        <p class="text-sm text-gray-500 mb-3">Université Alioune Diop - Publique</p>
+                        <ul class="list-disc list-inside text-gray-700 text-sm space-y-1 pl-4">
+                            <li>**Technologie :** Réseaux et Télécoms, Mathématiques Appliquées.</li>
+                            <li>**Gestion :** Gestion des Entreprises.</li>
+                            <li>**Agro-foresterie :** Sciences Agronomiques.</li>
+                            <li>**Santé :** Filières de Santé.</li>
+                            <li>**Développement :** Développement Rural.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- UASZ (Publique) -->
+                    <div class="univ-card bg-white p-6 border-l-4 border-yellow-600">
+                        <h4 class="text-xl font-bold text-yellow-600 mb-2">UASZ (<span class="text-gray-800">Ziguinchor</span>)</h4>
+                        <p class="text-sm text-gray-500 mb-3">Université Assane Seck - Publique</p>
+                        <ul class="list-disc list-inside text-gray-700 text-sm space-y-1 pl-4">
+                            <li>**Environnement :** Sciences de l'Environnement, Géomatique.</li>
+                            <li>**Tourisme :** Écotourisme.</li>
+                            <li>**Gestion :** Administration des Affaires.</li>
+                            <li>**Langues :** Anglais, Français.</li>
+                            <li>**Technologie :** UFR Sciences et Technologies.</li>
+                        </ul>
+                    </div>
+
+                    <!-- ISM (Privé, exemple) -->
+                    <div class="univ-card bg-white p-6 border-l-4 border-gray-600">
+                        <h4 class="text-xl font-bold text-gray-600 mb-2">ISM (<span class="text-gray-800">Dakar - Privé</span>)</h4>
+                        <p class="text-sm text-gray-500 mb-3">Institut Supérieur de Management</p>
+                        <ul class="list-disc list-inside text-gray-700 text-sm space-y-1 pl-4">
+                            <li>**Gestion :** Management, Finance.</li>
+                            <li>**Droit :** Droit des Affaires.</li>
+                            <li>**Ingénierie :** Ingénierie Informatique.</li>
+                            <li>**Marketing :** Marketing.</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4 : Quiz d'Orientation -->
+        <section id="quiz" class="py-20 bg-white">
+            <div class="max-w-3xl mx-auto px-4 text-center">
+                <h3 class="text-3xl font-extrabold text-gray-900 mb-6">
+                    Votre Profil Unique
+                </h3>
+                <p class="text-lg text-gray-700 mb-8">
+                    Notre quiz interactif prend en compte vos matières préférées, vos intérêts personnels et vos objectifs de carrière pour vous suggérer les parcours les plus pertinents. Prêt à découvrir votre boussole intérieure ?
+                </p>
+                <button id="start-quiz-btn" class="bg-indigo-600 text-white font-bold py-4 px-10 rounded-xl shadow-xl hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
+                    Je Lance le Quiz Maintenant !
+                </button>
+            </div>
+        </section>
+
+        <!-- Modal/Message d'Alerte personnalisé -->
+        <div id="message-modal" class="fixed inset-0 bg-gray-600 bg-opacity-75 hidden items-center justify-center p-4 z-50">
+            <div class="bg-white p-8 rounded-lg shadow-2xl max-w-sm w-full text-center transform transition-all duration-300 scale-100">
+                <div class="text-2xl font-bold text-blue-600 mb-4">Quiz Démarré !</div>
+                <p id="modal-content" class="text-gray-700 mb-6">
+                    Félicitations ! Dans la version complète, le quiz vous guiderait maintenant à travers une série de questions.
+                </p>
+                <button id="close-modal-btn" class="bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition duration-150">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pied de Page (Footer) -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2024 BacFutur. Tous droits réservés. Plateforme d'orientation simplifiée.</p>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript pour l'interactivité -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startQuizBtn = document.getElementById('start-quiz-btn');
+            const messageModal = document.getElementById('message-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            
+            // Logique du Modal (Quiz)
+            // Fonction pour ouvrir le modal
+            startQuizBtn.addEventListener('click', () => {
+                messageModal.classList.remove('hidden');
+                messageModal.classList.add('flex');
+            });
+
+            // Fonction pour fermer le modal
+            const closeModal = () => {
+                messageModal.classList.add('hidden');
+                messageModal.classList.remove('flex');
+            };
+
+            // Événement pour le bouton de fermeture
+            closeModalBtn.addEventListener('click', closeModal);
+
+            // Événement pour fermer le modal en cliquant en dehors
+            messageModal.addEventListener('click', (e) => {
+                if (e.target === messageModal) {
+                    closeModal();
+                }
+            });
+
+            // Logique de Bascule des Filières (Domaines généraux)
+            const toggleButtons = document.querySelectorAll('.toggle-details');
+
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Récupérer l'ID de la section de détails associée
+                    const targetId = button.getAttribute('data-target');
+                    const targetElement = document.getElementById(targetId);
+
+                    // Basculer la classe 'open'
+                    const isOpen = targetElement.classList.toggle('open');
+                    
+                    // Mettre à jour le texte du bouton
+                    if (isOpen) {
+                        button.innerHTML = 'Masquer les filières &uarr;'; // Flèche vers le haut
+                    } else {
+                        button.innerHTML = 'Voir les filières &rarr;'; // Flèche vers la droite
+                    }
+                });
+            });
+
+            // Petite amélioration : appliquer la couleur de la bordure aux détails des domaines
+            document.querySelectorAll('.orientation-card').forEach(card => {
+                const color = card.getAttribute('data-color');
+                if (color) {
+                    card.querySelectorAll('.filiere-detail').forEach(detail => {
+                        detail.style.setProperty('--main-color', color);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
